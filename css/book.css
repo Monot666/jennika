@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    /* Kita gunakan sans-serif agar lebih rapi dan jelas dibaca, bukan cursive */
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505; /* Hitam pekat agar senada dengan halaman awal */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.book-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* =========================================
+   TAMPILAN DESKTOP / LAPTOP (Buku Terbuka)
+   ========================================= */
+.book {
+    display: flex;
+    width: 80vw;
+    max-width: 900px;
+    min-height: 60vh;
+    background-color: #fdfaf6;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(57, 198, 214, 0.15), 0 0 20px rgba(57, 198, 214, 0.1);
+    position: relative;
+}
+
+/* Lipatan tengah buku */
+.book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 40px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, rgba(0,0,0,0.02), rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.02));
+    z-index: 10;
+}
+
+.page {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #222;
+}
+
+.left-page {
+    border-right: 1px solid #e0e0e0;
+    background-image: repeating-linear-gradient(transparent, transparent 34px, #eaeaea 35px);
+    background-position: 0 10px;
+}
+
+.right-page {
+    padding-left: 60px;
+}
+
+.text-container {
+    font-size: 1.15rem;
+    line-height: 2;
+    font-weight: 500;
+    color: #333;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+    font-weight: 700;
+    color: #39c6d6;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Area Tombol */
+.button-container {
+    margin-top: 40px;
+    text-align: center;
+    width: 100%;
+}
+
+#next-btn {
+    padding: 15px 40px;
+    background-color: #39c6d6;
+    border: none;
+    border-radius: 50px; /* Bentuk membulat (pill) agar lebih modern */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(57, 198, 214, 0.3);
+}
+
+#next-btn a {
+    text-decoration: none;
+    color: #fff; /* Teks putih lebih kontras dan rapi */
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+#next-btn:hover {
+    background-color: #2ab0c0;
+    box-shadow: 0 8px 25px rgba(57, 198, 214, 0.6);
+    transform: translateY(-3px);
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   TAMPILAN HP (MOBILE RESPONSIVE)
+   ========================================= */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .book {
+        width: 100%;
+        max-width: 450px; 
+        min-height: auto;
+        flex-direction: column;
+        background-image: none;
+        border-radius: 20px;
+    }
+
+    /* Sembunyikan garis lipatan di tengah */
+    .book::before {
+        display: none; 
+    }
+
+    /* Sembunyikan halaman kiri (garis-garis) agar fokus ke teks ucapan */
+    .left-page {
+        display: none; 
+    }
+
+    .right-page {
+        width: 100%;
+        padding: 40px 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center; /* Teks rata tengah agar elegan */
+    }
+
+    .text-container {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        min-height: 200px; /* Menjaga ukuran box tidak lompat-lompat saat ngetik */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .button-container {
+        margin-top: 30px;
+    }
+
+    /* Tombol lebih besar dan mudah ditekan di HP */
+    #next-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 0;
+    }
+    
+    #next-btn a {
+        font-size: 1.1rem;
+    }
+}
